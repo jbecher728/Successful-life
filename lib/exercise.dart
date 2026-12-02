@@ -10,6 +10,7 @@ import 'store.dart';
 import 'body.dart';
 import 'common.dart';
 import 'figure.dart';
+import 'relief.dart';
 
 const exCats = <String>[
   'Military Calisthenics',
@@ -58,15 +59,18 @@ class FitnessPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final calm = extraOn(prefs, 'calm');
+    final relief = extraOn(prefs, 'relief');
     return DefaultTabController(
-      length: calm ? 3 : 2,
+      key: ValueKey('fit$calm$relief'),
+      length: 2 + (calm ? 1 : 0) + (relief ? 1 : 0),
       child: Column(children: [
-        TabBar(tabs: [const Tab(text: 'Workouts'), const Tab(text: 'Body'), if (calm) const Tab(text: 'Calm')]),
+        TabBar(tabs: [const Tab(text: 'Workouts'), const Tab(text: 'Body'), if (calm) const Tab(text: 'Calm'), if (relief) const Tab(text: 'Relief')]),
         Expanded(
           child: TabBarView(children: [
             ExercisePage(prefs: prefs, sex: sex, teen: teen, onSex: onSex),
             BodyPage(prefs: prefs, sex: sex, teen: teen, onSex: onSex),
             if (calm) CalmPage(prefs: prefs),
+            if (relief) ReliefPage(prefs: prefs),
           ]),
         ),
       ]),
