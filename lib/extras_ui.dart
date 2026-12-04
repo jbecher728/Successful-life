@@ -18,7 +18,6 @@ class ExtrasPanel extends StatefulWidget {
 class _ExtrasPanelState extends State<ExtrasPanel> {
   static const items = <(String, String, String)>[
     ('areas', 'Six areas of life', 'Balance wheel, area check-ins and ideas for each part of life'),
-    ('relief', 'Pain and tension relief', 'Search or pick where it hurts for gentle ways to ease it (Fitness tab)'),
     ('reset', 'Reset toolkit', 'Instead-of-scrolling ideas, open loops, a ten-part life check and a fresh-start guide (Emotional area)'),
     ('understand', 'Understanding others', 'Lessons, a see-it-from-their-side tool and a listening challenge in the Social area'),
     ('tests', 'Growth check-ins', 'Short self-reflection check-ins for each life area, to retake and compare'),
@@ -29,7 +28,7 @@ class _ExtrasPanelState extends State<ExtrasPanel> {
     ('prompt', 'Journal prompt of the day', 'A fresh question in the Journal'),
     ('letters', 'Letters to future me', 'Write to yourself and get them back later'),
     ('rough', 'Rough-day mode', 'A gentler plan for hard days'),
-    ('calm', 'Calm timer', 'One-minute breathing under Fitness'),
+    ('calm', 'Calm timer', 'A one-minute breathing timer (Emotional area)'),
     ('egg', 'Hatching egg', 'Shows your progress as an egg that slowly cracks'),
     ('mood', 'Mood patterns', 'Shows what goes with your better days'),
   ];

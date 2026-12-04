@@ -22,7 +22,7 @@ const growthStatements = <String, List<GStatement>>{
     GStatement('I have the energy to do the things that matter to me.', 'Notice when your energy dips and plan a short break there.'),
     GStatement('I look after aches, illness and check-ups instead of ignoring them.', 'Book or plan one overdue check-up.'),
     GStatement('I can give my body both effort and real rest.', 'Plan one proper rest day this week.'),
-    GStatement('I feel strong and capable in my body.', 'Do one workout from the Fitness tab.'),
+    GStatement('I feel strong and capable in my body.', 'Do one bodyweight workout (BodiZen has guides).'),
   ],
   'intellectual': [
     GStatement('I regularly learn something new.', 'Spend 10 minutes on something you are curious about.'),

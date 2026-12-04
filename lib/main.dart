@@ -26,7 +26,6 @@ import 'letters.dart';
 import 'goal_actions.dart';
 import 'today_extras.dart';
 import 'onboarding.dart';
-import 'exercise.dart';
 import 'export.dart';
 
 final notifications = FlutterLocalNotificationsPlugin();
@@ -95,7 +94,6 @@ class _HomePageState extends State<HomePage> {
   int mood=3,energy=3;
   bool completed=false;
   String loadedDay='';
-  String? sex;
   String? age;
   List<String> quotes=[];
   List<String> nudges=[];
@@ -111,7 +109,6 @@ class _HomePageState extends State<HomePage> {
     reminders=List<bool>.from((jsonDecode(p.getString('reminders')??'[true,true,true]') as List).map((e)=>e==true));
     hours=List<int>.from(jsonDecode(p.getString('hours')??'[8,13,20]'));
     minutes=List<int>.from(jsonDecode(p.getString('minutes')??'[0,0,0]'));
-    sex=p.getString('sex');
     age=ageGroupFor(p);
     _loadTabs(first:true);
     quotes=await _lines('assets/quotes.txt');
@@ -130,7 +127,6 @@ class _HomePageState extends State<HomePage> {
     switch(id){
       case 'journal':return _journal();
       case 'connect':return ConnectPage(prefs:prefs!);
-      case 'fitness':return FitnessPage(prefs:prefs!,sex:sex,teen:teen,onSex:_setSex);
       default:return _todayHome();
     }
   }
@@ -211,7 +207,7 @@ class _HomePageState extends State<HomePage> {
     await prefs!.setString('minutes',jsonEncode(minutes));
   }
   Future<void> _confirmDelete() async {
-    final ok=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Delete all data?'),content:const Text('This permanently erases your journal, body log, workouts and settings from this phone. Export first if you want a copy.'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('Cancel')),FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Delete everything'))]));
+    final ok=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Delete all data?'),content:const Text('This permanently erases your journal, goals and settings from this phone. Export first if you want a copy.'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('Cancel')),FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Delete everything'))]));
     if(ok!=true)return;
     await prefs!.disableCloud();
     await prefs!.clear();
@@ -266,10 +262,6 @@ class _HomePageState extends State<HomePage> {
     const TabBar(tabs:[Tab(text:'Today'),Tab(text:'Goals'),Tab(text:'Progress')]),
     Expanded(child:TabBarView(children:[_today(),PlannerPage(prefs:prefs!,onChanged:()async{if(mounted)setState((){});await _askPermission();await schedulePlanner(notifications,prefs!);}),_progress()])),
   ]));
-  Future<void> _setSex(String s) async {
-    setState(()=>sex=s);
-    await prefs!.setString('sex',s);
-  }
   String dailyPrompt()=>extraOn(prefs!,'areas')?areaPromptFor(DateTime.now()).$2:journalPromptFor(DateTime.now());
 
   Widget _goalsCard(){
@@ -343,16 +335,8 @@ class _HomePageState extends State<HomePage> {
     ]))),
     const SizedBox(height:6),const Text('Morning reminders show a new shareable thought each day. Open the app every couple of weeks to refresh upcoming ones.',style:TextStyle(fontSize:12,color:Colors.grey)),
     ],
-    const SizedBox(height:14),title('Your profile'),
-    panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      const Text('Body type for exercise (required)',style:TextStyle(fontWeight:FontWeight.bold)),
-      const SizedBox(height:8),
-      SegmentedButton<String>(emptySelectionAllowed:true,segments:const [ButtonSegment<String>(value:'male',label:Text('Male')),ButtonSegment<String>(value:'female',label:Text('Female'))],selected:sex==null?<String>{}:{sex!},onSelectionChanged:(s)async{if(s.isNotEmpty)await _setSex(s.first);}),
-      const SizedBox(height:8),
-      const Text('Needed to give you the exercises made for your body, and used for body-ratio guidance. Saved on this device only. You can change it any time.',style:TextStyle(fontSize:12,color:Colors.grey)),
-    ])),
     const SizedBox(height:14),title('Age group'),
-    panel(Text(teen?'Teen mode (ages 13–17), used with a parent or guardian’s approval. It hides weight and BMI tracking, advanced workouts, Deep Core Foundation exercises and romantic prompts. The app switches to Adult mode automatically on your 18th birthday. Your birthday is only stored on this phone.':'Adult mode (18+). Your birthday is only stored on this phone.',style:const TextStyle(fontSize:13,height:1.4))),
+    panel(Text(teen?'Teen mode (ages 13–17), used with a parent or guardian’s approval. It hides romantic prompts and some other content. The app switches to Adult mode automatically on your 18th birthday. Your birthday is only stored on this phone.':'Adult mode (18+). Your birthday is only stored on this phone.',style:const TextStyle(fontSize:13,height:1.4))),
     const SizedBox(height:14),title('Look and extras'),
     panel(ExtrasPanel(prefs:prefs!,onChanged:()async{await _schedule();if(mounted)setState((){});})),
     const SizedBox(height:14),title('Opening animation'),

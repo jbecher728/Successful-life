@@ -4,15 +4,11 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'platform.dart';
 import 'store.dart';
-import 'body.dart';
 import 'common.dart';
-import 'exercise.dart';
 import 'planner.dart';
 
 const _sections = <List<String>>[
   ['journal', 'Journal and daily check-ins'],
-  ['body', 'Weight and body measurements'],
-  ['exercise', 'Workout log'],
   ['connect', 'Connect reflections'],
   ['goals', 'Goals and planner'],
   ['profile', 'Profile settings (Male/Female, units, height)'],
@@ -26,30 +22,12 @@ Map<String, dynamic> _readEntries(Store p) {
   }
 }
 
-List<Map<String, dynamic>> _readBody(Store p) {
-  try {
-    return (jsonDecode(p.getString('body_log') ?? '[]') as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
-  } catch (_) {
-    return [];
-  }
-}
-
 List<Map<String, dynamic>> _readConnect(Store p) {
   final out = <Map<String, dynamic>>[];
   for (final s in p.getStringList('connect_notes') ?? <String>[]) {
     try {
       out.add(Map<String, dynamic>.from(jsonDecode(s) as Map));
     } catch (_) {}
-  }
-  return out;
-}
-
-Map<String, List<String>> _readDone(Store p) {
-  final out = <String, List<String>>{};
-  for (final k in p.getKeys()) {
-    if (k.startsWith('ex_done_')) {
-      out[k.substring('ex_done_'.length)] = p.getStringList(k) ?? <String>[];
-    }
   }
   return out;
 }
@@ -83,12 +61,6 @@ Future<void> showExportDialog(BuildContext context, Store p) async {
   );
   if (go != true) return;
   try {
-    final names = <String, String>{};
-    try {
-      for (final e in await loadExercises()) {
-        names[e.id] = e.name;
-      }
-    } catch (_) {}
     final archive = Archive();
     void add(String name, String content) {
       final b = utf8.encode(content);
@@ -106,26 +78,6 @@ Future<void> showExportDialog(BuildContext context, Store p) async {
         sb.writeln(csvRow([k, e['day'], e['priority'], e['mood'], e['energy'], e['completed'], e['journal']]));
       }
       add('journal.csv', sb.toString());
-    }
-    if (picked['body'] == true) {
-      final log = _readBody(p);
-      data['body'] = {'body_log': log};
-      final sb = StringBuffer('﻿')..writeln(csvRow(['date', 'weight_kg', ...bodyFields.map((f) => '${f[0]}_cm')]));
-      for (final e in log) {
-        sb.writeln(csvRow([e['date'], e['weight_kg'], ...bodyFields.map((f) => e['${f[0]}_cm'])]));
-      }
-      add('body_measurements.csv', sb.toString());
-    }
-    if (picked['exercise'] == true) {
-      final fin = p.getStringList('ex_log') ?? <String>[];
-      final done = _readDone(p);
-      data['exercise'] = {'workouts_finished': fin, 'exercises_done': done};
-      final dates = {...fin, ...done.keys}.toList()..sort();
-      final sb = StringBuffer('﻿')..writeln(csvRow(['date', 'workout_finished', 'exercises_done']));
-      for (final d in dates) {
-        sb.writeln(csvRow([d, fin.contains(d), (done[d] ?? <String>[]).map((id) => names[id] ?? id).join('; ')]));
-      }
-      add('workout_log.csv', sb.toString());
     }
     if (picked['connect'] == true) {
       final notes = _readConnect(p);
@@ -163,7 +115,7 @@ This zip contains only what you chose to include. The app never collects your na
 
 Files:
 - data.json: everything in one file. Use it to restore into Shell on a new phone (Settings > Import).
-- journal.csv, body_measurements.csv, workout_log.csv, connect_reflections.csv, goals.csv: spreadsheet-friendly (open in Excel, Google Sheets, Numbers).
+- journal.csv, connect_reflections.csv, goals.csv: spreadsheet-friendly (open in Excel, Google Sheets, Numbers).
 - profile.json: your Male/Female setting, units and height, if included.
 
 Units: weights are in kilograms and measurements in centimeters. Dates are YYYY-MM-DD.

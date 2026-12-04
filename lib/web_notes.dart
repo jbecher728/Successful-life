@@ -11,6 +11,7 @@ class UpdateNote {
 
 /// Newest first. Only the latest five are shown.
 const updateNotes = <UpdateNote>[
+  UpdateNote('u1.3', 'Fitness is now BodiZen', 'Exercises, body tracking and pain and tension relief moved to their own app, BodiZen. Under About you can open it, and our other apps, in the browser or as an Android APK. Shell keeps the Calm minute in the Emotional area.'),
   UpdateNote('u1.2', 'More lessons, check-ins and a Reset toolkit', '24 new short lessons (12 per area), three new check-ins (focus, energy, life admin), ten new 7-day challenges, and a Reset toolkit in the Emotional area: instead-of-scrolling ideas, open loops, a stop-doing list, a ten-part life check and a small-experiment starter. Reworded from many self-improvement sources; general information only.'),
   UpdateNote('u1.1', 'Pain and tension relief', 'New Relief tab under Fitness: search or pick where it feels tight or sore for 200 common aches and strains, gentle ideas to ease them, and when to see a professional. General information, not medical advice.'),
   UpdateNote('u1.0', 'Understanding others', 'Inside the Social area: eight short lessons, a See it from their side reflection (saved only on your device), a 7-day listening challenge, a weekly thinking prompt and a check-in.'),

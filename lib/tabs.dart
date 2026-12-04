@@ -11,7 +11,6 @@ const allTabs = [
   TabDef('today', 'Today', Icons.check_circle_outline),
   TabDef('journal', 'Journal', Icons.edit_note),
   TabDef('connect', 'Connect', Icons.forum_outlined),
-  TabDef('fitness', 'Fitness', Icons.fitness_center),
 ];
 
 TabDef tabDef(String id) => allTabs.firstWhere((t) => t.id == id);

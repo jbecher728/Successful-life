@@ -9,6 +9,9 @@ import 'planner.dart';
 import 'questions.dart';
 import 'understand.dart';
 import 'reset.dart';
+import 'calm.dart';
+import 'other_apps.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'review.dart';
 import 'store.dart';
 import 'theme.dart';
@@ -24,7 +27,7 @@ class Area {
 const areas = <Area>[
   Area('physical', 'Physical', 'Body', 'Health and fitness: movement, sleep, food and rest.', Icons.fitness_center, Color(0xFFE4572E), [
     'Take a 20-minute walk outside.',
-    'Do one workout from the Fitness tab.',
+    'Do one bodyweight workout (BodiZen has guides).',
     'Go to bed 30 minutes earlier tonight.',
     'Drink water with every meal today.',
     'Stretch for 10 minutes.',
@@ -419,6 +422,26 @@ class _AreasPageState extends State<AreasPage> {
                       await Navigator.push(context, MaterialPageRoute(builder: (_) => GrowthTestPage(prefs: p, areaId: a.id)));
                       if (mounted) setState(() {});
                     },
+                  ),
+                if (a.id == 'emotional' && extraOn(p, 'calm'))
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(Icons.air, color: a.color),
+                    title: const Text('Calm minute', style: TextStyle(fontWeight: FontWeight.w600)),
+                    subtitle: const Text('A one-minute breathing timer'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CalmPage(prefs: p))),
+                  ),
+                if (a.id == 'physical')
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(Icons.fitness_center, color: a.color),
+                    title: const Text('Exercises and pain relief: BodiZen', style: TextStyle(fontWeight: FontWeight.w600)),
+                    subtitle: const Text('Our fitness app has exercise guides, body tracking and pain and tension relief'),
+                    trailing: const Icon(Icons.open_in_new, size: 18),
+                    onTap: () => launchUrl(Uri.parse(familyApps.firstWhere((x) => x.id == 'bodizen').web), mode: LaunchMode.externalApplication),
                   ),
                 if (a.id == 'emotional' && extraOn(p, 'reset'))
                   ListTile(
