@@ -15,6 +15,16 @@ const challenges = <(String, String, String)>[
   ('Tidy ten', 'Spend 10 minutes tidying one small space.', 'Home'),
   ('Read a little', 'Read ten pages or ten minutes.', 'Mind'),
   ('Lights out on time', 'Go to bed at your planned time.', 'Rest'),
+  ('Tomorrow\'s list tonight', 'Each night write tomorrow\'s tasks, specific, and circle the one that matters most.', 'Focus'),
+  ('Five-minute start', 'Pick the thing you are avoiding and work on it for just five minutes.', 'Focus'),
+  ('Three non-negotiables', 'Choose three small things and do them before the day gets busy.', 'Focus'),
+  ('Keep one promise', 'Make one small promise to yourself each day and keep it.', 'Mind'),
+  ('Instead of scrolling', 'When you reach to scroll out of boredom, do one thing from the Reset toolkit instead.', 'Mind'),
+  ('One brave thing', 'Do one small uncomfortable thing: ask, speak up, or say a kind no.', 'Mind'),
+  ('Phone out of the bedroom', 'Charge your phone outside the bedroom each night.', 'Rest'),
+  ('Walk outside, no headphones', 'Walk outdoors for 20 minutes without a screen or audio.', 'Movement'),
+  ('Close one loop', 'Finish one small open item each day: reply, return, book, or fill in.', 'Home'),
+  ('Kind words behind their back', 'Say something specific and kind about someone to a third person.', 'Connection'),
 ];
 
 class ChallengesPage extends StatelessWidget {

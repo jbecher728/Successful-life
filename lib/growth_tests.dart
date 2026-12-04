@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'areas.dart';
 import 'common.dart';
 import 'goal_actions.dart';
+import 'review.dart';
 import 'store.dart';
 import 'theme.dart';
 
@@ -63,6 +64,36 @@ const growthStatements = <String, List<GStatement>>{
     GStatement('I am handling debt and big bills calmly.', 'Write down what you owe and the next step.'),
     GStatement('I feel stable and confident about my near-term future.', 'Name your biggest money or job worry and one step toward it.'),
   ],
+  'follow': [
+    GStatement('I start tasks even when I do not feel like it.', 'Work on one avoided task for just five minutes.'),
+    GStatement('I know my one most important task each day.', 'Tonight, circle the one task that would make tomorrow a win.'),
+    GStatement('I write my to-do list down instead of holding it in my head.', 'Write everything on your mind onto one page.'),
+    GStatement('I finish most of the things I start.', 'Pick one open project and write its last step.'),
+    GStatement('I can keep my phone from pulling me off a task.', 'Put your phone in another room for a 25-minute focus session.'),
+    GStatement('I keep the small promises I make to myself.', 'Make one tiny promise today and keep it.'),
+    GStatement('I get back on track after a bad day without a long guilt spiral.', 'Think of the day in four parts, and restart at the next one.'),
+    GStatement('I make my plans specific rather than vague.', 'Turn one vague task into "do X by Y".'),
+  ],
+  'energy': [
+    GStatement('I have enough energy for the things that matter to me.', 'Pick one draining thing to drop or shrink this week.'),
+    GStatement('My mind feels fairly clear rather than crowded.', 'Write down every open loop, then sort: do now, schedule, let go.'),
+    GStatement('I can tell the difference between being tired and feeling overloaded.', 'Ask yourself tonight: do I need rest, or less on my plate?'),
+    GStatement('I leave some time unscheduled each week.', 'Block one empty hour this week and protect it.'),
+    GStatement('I am kind to myself when I fall behind.', 'Say to yourself what you would say to a friend in the same spot.'),
+    GStatement('I can say no to things that drain me.', 'Decline or postpone one thing without a long explanation.'),
+    GStatement('Small decisions do not wear me out.', 'Decide this week\'s meals once, ahead of time.'),
+    GStatement('I end most days feeling okay about how I spent them.', 'Each night, name one thing that went right.'),
+  ],
+  'admin': [
+    GStatement('I know roughly what it costs me to run my life each month.', 'Add up your last three months of spending.'),
+    GStatement('I could get back into my accounts if I lost my phone.', 'Check your recovery methods and password manager.'),
+    GStatement('I know where my key documents and insurance details are.', 'Put them in one secure, easy-to-find place.'),
+    GStatement('The people named on my accounts and insurance are still the ones I want.', 'Check your beneficiaries and update anything out of date.'),
+    GStatement('I have a rough plan for big things that may break or need replacing.', 'List three big items and a rough cost for each.'),
+    GStatement('I keep up with check-ups, dental and eye appointments.', 'Book one overdue appointment.'),
+    GStatement('I do not let "temporary" situations drift on with no plan.', 'Name one temporary thing and one realistic step to change it.'),
+    GStatement('I have at least three people I could call in a rough week.', 'Name them, and reach out to one this week.'),
+  ],
   'understand': [
     GStatement('I let people finish speaking before I respond.', 'Let the next person finish fully, then pause a second before answering.'),
     GStatement('I notice when someone is upset, even if they do not say so.', 'Notice one person\'s tone or body language today.'),
@@ -87,7 +118,15 @@ const growthStatements = <String, List<GStatement>>{
 
 const _choices = ['Not like me', 'A little like me', 'Somewhat like me', 'Mostly like me', 'Very much like me'];
 
-Area _area(String id) => areas.firstWhere((a) => a.id == (id == 'understand' ? 'social' : id));
+/// Extra check-ins that sit beside the six areas: id -> (title, area it belongs to).
+const extraTests = <String, (String, String)>{
+  'follow': ('Focus and follow-through', 'intellectual'),
+  'energy': ('Energy and overwhelm', 'emotional'),
+  'admin': ('Life admin', 'work'),
+  'understand': ('Understanding others', 'social'),
+};
+
+Area _area(String id) => areas.firstWhere((a) => a.id == (extraTests[id]?.$2 ?? id));
 
 /// Saved results: area id -> list of {d: date, a: [answers 1..5]}, oldest first.
 Map<String, List<Map<String, dynamic>>> loadGrowth(Store p) {
@@ -166,6 +205,29 @@ class _GrowthListPageState extends State<GrowthListPage> {
               ),
             );
           }),
+        const SizedBox(height: 10),
+        const Text('More check-ins', style: TextStyle(fontWeight: FontWeight.w700)),
+        for (final e in extraTests.entries)
+          if (e.key != 'understand' || extraOn(p, 'understand'))
+            Builder(builder: (context) {
+              final l = all[e.key] ?? [];
+              final a = _area(e.key);
+              final pct = l.isEmpty ? null : scorePercent(_answers(l.last));
+              return Card(
+                elevation: 0,
+                color: cardBg(context),
+                child: ListTile(
+                  leading: CircleAvatar(backgroundColor: a.color.withValues(alpha: 0.18), child: Icon(Icons.fact_check_outlined, color: a.color)),
+                  title: Text(e.value.$1, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: Text(pct == null ? 'Not taken yet' : '${bandFor(pct)}  •  $pct%  •  ${l.last['d']}'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () async {
+                    await Navigator.push(context, MaterialPageRoute(builder: (_) => GrowthTestPage(prefs: p, areaId: e.key)));
+                    if (mounted) setState(() {});
+                  },
+                ),
+              );
+            }),
       ]),
     );
   }
@@ -204,7 +266,7 @@ class _GrowthTestPageState extends State<GrowthTestPage> {
   Widget build(BuildContext context) {
     final a = _area(widget.areaId);
     return Scaffold(
-      appBar: AppBar(title: Text(widget.areaId == 'understand' ? 'Understanding others' : '${a.name} check-in')),
+      appBar: AppBar(title: Text(extraTests[widget.areaId]?.$1 ?? '${a.name} check-in')),
       body: ListView(padding: const EdgeInsets.all(20), children: done ? _result(context, a) : _question(context, a)),
     );
   }
@@ -279,14 +341,14 @@ class _GrowthTestPageState extends State<GrowthTestPage> {
         const Text('Nothing stands out as a weak spot. Keep doing what works.'),
       ],
       const SizedBox(height: 18),
-      if (widget.areaId != 'understand') OutlinedButton(
+      if (!extraTests.containsKey(widget.areaId)) OutlinedButton(
         onPressed: () async {
           await setRating(widget.prefs, a.id, rating);
           if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${a.name} satisfaction set to $rating/10.')));
         },
         child: Text('Use this as my ${a.name} rating ($rating/10)'),
       ),
-      if (a.id == 'emotional')
+      if (a.id == 'emotional' || widget.areaId == 'energy')
         const Padding(
           padding: EdgeInsets.only(top: 12),
           child: Text('If you have felt low, anxious or overwhelmed for a while, talking with someone you trust or a counselor can really help. A check-in like this cannot tell you what is going on.', style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic)),

@@ -19,6 +19,7 @@ class _ExtrasPanelState extends State<ExtrasPanel> {
   static const items = <(String, String, String)>[
     ('areas', 'Six areas of life', 'Balance wheel, area check-ins and ideas for each part of life'),
     ('relief', 'Pain and tension relief', 'Search or pick where it hurts for gentle ways to ease it (Fitness tab)'),
+    ('reset', 'Reset toolkit', 'Instead-of-scrolling ideas, open loops, a ten-part life check and a fresh-start guide (Emotional area)'),
     ('understand', 'Understanding others', 'Lessons, a see-it-from-their-side tool and a listening challenge in the Social area'),
     ('tests', 'Growth check-ins', 'Short self-reflection check-ins for each life area, to retake and compare'),
     ('questions', 'Questions for someone close', 'A weekly question to ask a partner, friend or family member, plus a guided evening'),

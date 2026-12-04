@@ -11,11 +11,12 @@ class UpdateNote {
 
 /// Newest first. Only the latest five are shown.
 const updateNotes = <UpdateNote>[
+  UpdateNote('u1.2', 'More lessons, check-ins and a Reset toolkit', '24 new short lessons (12 per area), three new check-ins (focus, energy, life admin), ten new 7-day challenges, and a Reset toolkit in the Emotional area: instead-of-scrolling ideas, open loops, a stop-doing list, a ten-part life check and a small-experiment starter. Reworded from many self-improvement sources; general information only.'),
   UpdateNote('u1.1', 'Pain and tension relief', 'New Relief tab under Fitness: search or pick where it feels tight or sore for 200 common aches and strains, gentle ideas to ease them, and when to see a professional. General information, not medical advice.'),
   UpdateNote('u1.0', 'Understanding others', 'Inside the Social area: eight short lessons, a See it from their side reflection (saved only on your device), a 7-day listening challenge, a weekly thinking prompt and a check-in.'),
   UpdateNote('u0.9', 'Growth check-ins', 'A two-minute check-in for each of the six life areas: eight statements, a simple result, and small actions for where you want to grow. Retake any time to see how you change. For reflection only, not a clinical test.'),
   UpdateNote('u0.8', 'Questions for someone close', '96 original questions at three depths (Light, Deeper, Honest) for a partner, friend or family member. A weekly question with a shuffle that never repeats until you have seen them all, plus a guided evening with an optional quiet pause. Optional reminders on any days you choose, any number of times a day.'),
-  UpdateNote('u0.7', 'Short lessons for each life area', '48 quick lessons (6 areas, 8 each). Each is a couple of sentences plus one small action. Tap Explain for the longer version.'),
+  UpdateNote('u0.7', 'Short lessons for each life area', 'Quick lessons (6 areas). Each is a couple of sentences plus one small action. Tap Explain for the longer version.'),
   UpdateNote('u0.6', 'Six areas of life', 'New life-balance wheel for Physical, Intellectual, Emotional, Social, Occupational & financial, and Spiritual. Rate each area, tag goals by area, and get ideas and prompts for the one that needs attention.'),
   UpdateNote('u0.5.2', 'Text size options', 'Added Smaller and Small text sizes in Settings > Look and extras, for fitting more on screen.'),
   UpdateNote('u0.5.1', 'Focus timer and gentler days', 'Focus sessions now notify you when time is up (app versions). “Lighten my day” also pushes back multi-day goals.'),

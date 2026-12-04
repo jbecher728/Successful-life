@@ -8,6 +8,7 @@ import 'lessons.dart';
 import 'planner.dart';
 import 'questions.dart';
 import 'understand.dart';
+import 'reset.dart';
 import 'review.dart';
 import 'store.dart';
 import 'theme.dart';
@@ -418,6 +419,16 @@ class _AreasPageState extends State<AreasPage> {
                       await Navigator.push(context, MaterialPageRoute(builder: (_) => GrowthTestPage(prefs: p, areaId: a.id)));
                       if (mounted) setState(() {});
                     },
+                  ),
+                if (a.id == 'emotional' && extraOn(p, 'reset'))
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(Icons.restart_alt, color: a.color),
+                    title: const Text('Reset toolkit', style: TextStyle(fontWeight: FontWeight.w600)),
+                    subtitle: const Text('Instead of scrolling, open loops, life check, fresh start'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ResetPage(prefs: p))),
                   ),
                 if (a.id == 'social' && extraOn(p, 'understand'))
                   ListTile(
