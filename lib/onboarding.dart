@@ -71,7 +71,7 @@ class _AgeGateState extends State<AgeGate> {
         const SizedBox(height: 12),
         const Text('Shell is designed to be used by teens with a parent or guardian’s knowledge and approval. Please show them this app and the Privacy notice (in the menu at the top right of the app).'),
         const SizedBox(height: 12),
-        const Text('For teens, the app is in Teen mode. It does not track weight or BMI, hides advanced workouts and the Deep Core Foundation exercises, and leaves out romantic prompts. Everything stays on this phone.'),
+        const Text('For teens, the app is in Teen mode. It leaves out romantic prompts. Everything stays on this phone.'),
         const SizedBox(height: 12),
         CheckboxListTile(
           contentPadding: EdgeInsets.zero,
